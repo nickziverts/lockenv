@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lockenv"
+version = "0.1.0"
+description = "Zero-plaintext encrypted env vault, 8-runtime .env divergence analyzer, and automated git commit firewall."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=41.0.0",
+]
+
+[project.scripts]
+lockenv = "lockenv.cli:cli_entrypoint"
+
+[tool.setuptools.packages.find]
+include = ["lockenv*"]

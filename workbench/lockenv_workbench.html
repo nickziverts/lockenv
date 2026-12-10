@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lockenv Interactive Workbench</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    .min-h-screen { min-height: 100vh; }
+    .max-w-6xl { max-width: 72rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 640px) {
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+    .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; }
+    .space-y-0\.5 > * + * { margin-top: 0.125rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .p-2\.5 { padding: 0.625rem; } .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .pt-1 { padding-top: 0.25rem; } .pt-2 { padding-top: 0.5rem; } .pr-3 { padding-right: 0.75rem; }
+    .rounded { border-radius: 0.25rem; } .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; } .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--card-border); }
+    .border-b { border-bottom: 1px solid var(--card-border); }
+    .divide-y > tr + tr { border-top: 1px solid var(--card-border); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+    .font-mono, code, pre, textarea, input { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .font-bold { font-weight: 700; } .font-semibold { font-weight: 600; } .font-medium { font-weight: 500; }
+    .text-xs { font-size: 0.75rem; line-height: 1.15rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.3rem; }
+    .text-base { font-size: 1rem; }
+    .uppercase { text-transform: uppercase; } .tracking-wide { letter-spacing: 0.04em; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .overflow-x-auto { overflow-x: auto; } .overflow-auto { overflow: auto; }
+    .h-32 { height: 8rem; } .h-36 { height: 9rem; } .h-52 { height: 13rem; } .h-\[154px\] { height: 154px; }
+    .text-left { text-align: left; } .border-collapse { border-collapse: collapse; }
+    .cursor-pointer, button { cursor: pointer; }
+    button, input, select, textarea { color: inherit; background: transparent; }
+    ul { margin: 0; padding-left: 1rem; list-style: none; }
+    pre { margin: 0; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:border-\[var\(--primary\)\]:focus { border-color: var(--primary); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+  </style>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b0f19;
+        --card: #131a2a;
+        --border: #26324d;
+        --card-border: #1e293b;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-3 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-5 min-w-0">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono font-bold text-base sm:text-lg text-[var(--foreground)]">lockenv</span>
+            <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] font-mono">
+              Zero-Plaintext Vault · 8-Parser Auditor · Git Canary Firewall
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            Eliminate plaintext <code class="font-mono">.env</code> files on disk, catch silent cross-runtime parser disagreements before sealing, and block accidental secret commits—even short custom passwords—via untracked HMAC canaries.
+          </p>
+        </div>
+        <div id="global-badges" class="flex flex-wrap items-center gap-2 text-xs font-mono"></div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--card-border)]" role="tablist">
+        <button data-tab="audit" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">
+          1. 8-Runtime .env Disagreement Matrix
+        </button>
+        <button data-tab="vault" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">
+          2. Zero-Plaintext Vault &amp; AEAD Tamper Lab
+        </button>
+        <button data-tab="guard" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">
+          3. Git Pre-Commit Canary Firewall
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: 8-RUNTIME DISAGREEMENT MATRIX -->
+    <section id="panel-audit" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-medium text-[var(--foreground)]">Load Real-World Failure Fixture:</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-preset="all" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] text-xs hover:border-[var(--primary)]">Combined Real-World Traps</button>
+            <button data-preset="password" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] text-xs hover:border-[var(--primary)]">3-Way Password Split (# &amp; $)</button>
+            <button data-preset="quotes" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] text-xs hover:border-[var(--primary)]">Escaped Quotes &amp; Docker</button>
+            <button data-preset="rce" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] text-xs hover:border-[var(--primary)]">$(...) Command Injection</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-2 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <label for="dotenv-input" class="font-medium text-[var(--muted-foreground)]">Input <code class="font-mono">.env</code> (prior to sealing)</label>
+              <div class="flex items-center gap-3">
+                <label class="flex items-center gap-1.5 cursor-pointer text-[var(--muted-foreground)]">
+                  <input id="toggle-bom" type="checkbox" class="accent-[var(--primary)]" />
+                  <span>Simulate UTF-8 BOM</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer text-[var(--muted-foreground)]">
+                  <input id="toggle-crlf" type="checkbox" class="accent-[var(--primary)]" />
+                  <span>Simulate Windows CRLF</span>
+                </label>
+              </div>
+            </div>
+            <textarea id="dotenv-input" rows="7" spellcheck="false"
+              class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-xs p-3 focus:outline-none focus:border-[var(--primary)]"></textarea>
+          </div>
+
+          <div class="space-y-2 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-medium text-[var(--muted-foreground)]">Canonical / Dialect-Safe Output</span>
+              <select id="canonical-dialect" class="rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs px-2 py-1">
+                <option value="universal">universal (Node/Python/Compose/Go/Bash)</option>
+                <option value="docker-env-file">docker run --env-file (literal)</option>
+                <option value="shell-export">POSIX shell export</option>
+              </select>
+            </div>
+            <pre id="canonical-output" class="w-full h-[154px] overflow-auto rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-xs p-3"></pre>
+          </div>
+        </div>
+
+        <div id="file-hazards" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Matrix Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold">Side-by-Side Runtime Disagreement Matrix (8 Loaders)</h2>
+          <button id="btn-seal-to-vault" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Seal Inferred Values into .env.lock &rarr;
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+              <tr id="matrix-head" class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]"></tr>
+            </thead>
+            <tbody id="matrix-body" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ZERO-PLAINTEXT VAULT & AEAD LAB -->
+    <section id="panel-vault" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Out of repo keystore -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-[var(--success)]">Outside Repository (0600)</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Never Committed</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">
+            Private keys live in <code class="font-mono">~/.config/lockenv/keys/</code> (or <code class="font-mono">LOCKENV_PRIVATE_KEY</code> in CI) and are stripped before spawning child apps.
+          </div>
+          <pre id="keystore-view" class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs font-mono overflow-x-auto"></pre>
+
+          <div class="pt-2 border-t border-[var(--card-border)] space-y-2">
+            <div class="text-xs font-medium">Public-Key-Only Write / Rotate:</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="set-key" type="text" placeholder="STRIPE_SECRET" value="DB_PASSWORD"
+                class="rounded border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs font-mono" />
+              <input id="set-val" type="password" placeholder="New secret value" value="Rotated#Pass$2027"
+                class="rounded border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs font-mono" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-rotate-key" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+                Encrypt &amp; Bump Revision
+              </button>
+              <button id="btn-tamper-swap" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--error)] text-[var(--error)]">
+                Simulate Ciphertext Key-Swap Attack
+              </button>
+              <button id="btn-reset-vault" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--muted-foreground)]">
+                Re-Seal Clean
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Committed .env.lock + Decryption Status -->
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-[var(--foreground)]">Committed to Git: <code class="font-mono">.env.lock</code> (32-Byte Padded AES-256-GCM + AAD)</span>
+            <span id="aead-status-badge" class="text-xs font-mono px-2 py-0.5 rounded border border-[var(--border)]"></span>
+          </div>
+          <div id="aead-message" class="text-xs rounded-lg p-2.5 border border-[var(--border)] bg-[var(--background)] font-mono"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-1.5 min-w-0">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Readable <code class="font-mono">git diff .env.lock</code> (<code class="font-mono">textconv</code>)</div>
+              <pre id="textconv-view" class="h-52 overflow-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs font-mono"></pre>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Raw <code class="font-mono">.env.lock</code> JSON (Safe in Public/Private Git)</div>
+              <pre id="vault-json-view" class="h-52 overflow-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs font-mono"></pre>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">Auto-Synced <code class="font-mono">.env.example</code> + Memory-Only <code class="font-mono">lockenv run -- env</code> Preview</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <pre id="example-view" class="h-32 overflow-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs font-mono"></pre>
+              <pre id="memory-run-view" class="h-32 overflow-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs font-mono"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GIT PRE-COMMIT CANARY FIREWALL -->
+    <section id="panel-guard" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <h2 class="text-sm font-semibold">Staged-Blob <code class="font-mono">pre-commit</code> Firewall &amp; Untracked HMAC Canary Simulator</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              <code class="font-mono">.git/lockenv/canaries.json</code> stores keyed <code class="font-mono">HMAC-SHA256</code> digests locally inside <code class="font-mono">.git/</code> (never pushed), catching exact sealed project passwords anywhere in staged diffs without creating a public hash oracle.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button data-stage="safe" class="stage-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs">
+            Scenario A: Stage .env.lock + clean .env.example
+          </button>
+          <button data-stage="envfile" class="stage-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs">
+            Scenario B: git add -f .env.staging
+          </button>
+          <button data-stage="canary" class="stage-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs">
+            Scenario C: Custom DB password leaked in src/db.ts
+          </button>
+          <button data-stage="exampleleak" class="stage-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs">
+            Scenario D: Real Stripe key left in .env.example
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-2 min-w-0">
+            <div class="flex items-center gap-2 text-xs">
+              <label for="staged-path" class="text-[var(--muted-foreground)] whitespace-nowrap">Staged Path:</label>
+              <input id="staged-path" type="text" value="src/db.ts"
+                class="w-full rounded border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 font-mono text-xs" />
+            </div>
+            <textarea id="staged-content" rows="8" spellcheck="false"
+              class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-xs focus:outline-none focus:border-[var(--primary)]"></textarea>
+          </div>
+
+          <div class="space-y-3 min-w-0">
+            <div id="guard-verdict-box" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2"></div>
+            <div class="space-y-1">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Local Untracked <code class="font-mono">.git/lockenv/canaries.json</code> (<code class="font-mono">0600</code>):</div>
+              <pre id="canary-store-view" class="h-36 overflow-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs font-mono"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DIALECTS = [
+      "node-native",
+      "node-dotenv",
+      "dotenv-expand",
+      "python-dotenv",
+      "docker-compose",
+      "docker-env-file",
+      "godotenv",
+      "bash-source"
+    ];
+
+    const PRESETS = {
+      all: [
+        "PORT=8080",
+        "DB_PASSWORD=Xk9#vR2$mq",
+        "GREETING=\"say \\\"hi\\\"\"",
+        "WEBHOOK_URL=https://hooks.example.com/ingest  # prod endpoint",
+        "WELCOME_BANNER='Hello #team $USER'"
+      ].join("\n"),
+      password: [
+        "# One password, three silent interpretations across Python, Compose & Node:",
+        "DB_PASSWORD=Xk9#vR2$mq",
+        "REDIS_SECRET=p@ss#word123"
+      ].join("\n"),
+      quotes: [
+        "GREETING=\"say \\\"hi\\\"\"",
+        "API_ORIGIN=\"https://api.example.com\"",
+        "export FEATURE_FLAGS=alpha,beta"
+      ].join("\n"),
+      rce: [
+        "APP_ENV=production",
+        "BUILD_COMMIT=$(git rev-parse --short HEAD)",
+        "SINGLE_DOLLAR='literal$HOME'"
+      ].join("\n")
+    };
+
+    const NON_SECRET_TRIVIAL = new Set(["true", "false", "0", "1", "development", "production", "staging", "test", "localhost"]);
+    const CMD_RE = /\$\([^)]*\)|`[^`]+`/;
+    const VAR_RE = /\$\{([A-Za-z_][A-Za-z0-9_]*)(?:(:-|-)(.*?))?\}|\$([A-Za-z_][A-Za-z0-9_]*)/g;
+
+    function expandVars(str, env) {
+      return str.replace(VAR_RE, (_, braced, op, fallback, bare) => {
+        const name = braced || bare;
+        const val = Object.prototype.hasOwnProperty.call(env, name) ? env[name] : undefined;
+        if (bare || !op) return val !== undefined ? val : "";
+        if (op === ":-") return (val !== undefined && val !== "") ? val : (fallback || "");
+        if (op === "-") return val !== undefined ? val : (fallback || "");
+        return "";
+      });
+    }
+
+    function parseAllDialects(rawText, hasBom, hasCrlf) {
+      const textWithLineMode = hasCrlf ? rawText.replace(/\r?\n/g, "\r\n") : rawText.replace(/\r\n/g, "\n");
+      const fullText = (hasBom ? "\uFEFF" : "") + textWithLineMode;
+      const lfText = fullText.replace(/\r\n/g, "\n");
+      const noBomLf = hasBom && lfText.startsWith("\uFEFF") ? lfText.slice(1) : lfText;
+
+      const out = {};
+      for (const d of DIALECTS) out[d] = { values: {}, warnings: [] };
+
+      // 1. node-native
+      for (const line of lfText.split("\n")) {
+        const s = line.replace(/^[ \t]+/, "");
+        if (!s || s.startsWith("#")) continue;
+        let w = (s.startsWith("export ") || s.startsWith("export\t")) ? s.slice(6).replace(/^[ \t]+/, "") : s;
+        const eq = w.indexOf("=");
+        if (eq === -1) continue;
+        const key = w.slice(0, eq).replace(/[ \t]+$/, "");
+        if (!key) continue;
+        const rhs = w.slice(eq + 1).replace(/^[ \t]+/, "");
+        if (!rhs) { out["node-native"].values[key] = ""; continue; }
+        const q = rhs[0];
+        if (q === "'" || q === '"' || q === "`") {
+          const close = rhs.slice(1).indexOf(q);
+          if (close !== -1) {
+            let inner = rhs.slice(1, 1 + close);
+            if (q === '"') inner = inner.replace(/\\n/g, "\n").replace(/\\r/g, "\r").replace(/\\t/g, "\t");
+            out["node-native"].values[key] = inner;
+          }
+        } else {
+          const hp = rhs.indexOf("#");
+          const rawV = hp !== -1 ? rhs.slice(0, hp) : rhs;
+          out["node-native"].values[key] = rawV.replace(/[ \t]+$/, "");
+        }
+      }
+
+      // 2. node-dotenv
+      const dotenvRe = /^\s*(?:export\s+)?([\w.-]+)\s*(?:=\s*?|:\s+?)(\s*'(?:\\'|[^'])*'|\s*"(?:\\"|[^"])*"|\s*`(?:\\`|[^`])*`|[^#\r\n]+)?\s*(?:#.*)?$/gm;
+      let m;
+      while ((m = dotenvRe.exec(noBomLf)) !== null) {
+        const key = m[1];
+        let val = (m[2] || "").trim();
+        const q = val[0];
+        if (val.length >= 2 && (q === "'" || q === '"' || q === "`") && val[val.length - 1] === q) {
+          let inner = val.slice(1, -1);
+          if (q === '"') inner = inner.replace(/\\n/g, "\n").replace(/\\r/g, "\r");
+          out["node-dotenv"].values[key] = inner;
+        } else {
+          out["node-dotenv"].values[key] = val;
+        }
+      }
+
+      // 3. dotenv-expand (expands even single-quoted values after dotenv parses!)
+      for (const [k, v] of Object.entries(out["node-dotenv"].values)) {
+        out["dotenv-expand"].values[k] = expandVars(v, out["dotenv-expand"].values).replace(/\\\$/g, "$");
+      }
+
+      // Helper for python-dotenv & docker-compose
+      function parsePyStyle(src) {
+        const vals = {};
+        for (const line of src.split("\n")) {
+          const s = line.replace(/^[ \t]+/, "");
+          if (!s || s.startsWith("#")) continue;
+          let w = (s.startsWith("export ") || s.startsWith("export\t")) ? s.slice(6).replace(/^[ \t]+/, "") : s;
+          const eq = w.indexOf("=");
+          if (eq === -1) continue;
+          const key = w.slice(0, eq).trim();
+          if (!key) continue;
+          const rhs = w.slice(eq + 1).replace(/^[ \t]+/, "");
+          if (!rhs) { vals[key] = ""; continue; }
+          if (rhs[0] === "'") {
+            const end = rhs.indexOf("'", 1);
+            if (end !== -1) vals[key] = rhs.slice(1, end);
+          } else if (rhs[0] === '"') {
+            let buf = "";
+            for (let j = 1; j < rhs.length; j++) {
+              if (rhs[j] === "\\" && j + 1 < rhs.length) {
+                const nx = rhs[j + 1];
+                const map = { n: "\n", r: "\r", t: "\t", '"': '"', "\\": "\\", $: "\\$" };
+                buf += Object.prototype.hasOwnProperty.call(map, nx) ? map[nx] : ("\\" + nx);
+                j++;
+                continue;
+              }
+              if (rhs[j] === '"') break;
+              buf += rhs[j];
+            }
+            vals[key] = expandVars(buf, vals).replace(/\\\$/g, "$");
+          } else {
+            const cm = rhs.match(/\s+#/);
+            const cut = cm ? rhs.slice(0, cm.index) : rhs;
+            vals[key] = expandVars(cut.replace(/[ \t]+$/, ""), vals);
+          }
+        }
+        return vals;
+      }
+
+      out["python-dotenv"].values = parsePyStyle(lfText);
+      out["docker-compose"].values = parsePyStyle(noBomLf);
+
+      // 6. docker-env-file
+      for (const line of noBomLf.split("\n")) {
+        const s = line.replace(/^[ \t]+/, "");
+        if (!s || s.startsWith("#")) continue;
+        const eq = s.indexOf("=");
+        if (eq === -1) continue;
+        out["docker-env-file"].values[s.slice(0, eq)] = s.slice(eq + 1);
+      }
+
+      // 7. godotenv
+      if (!hasBom) {
+        out["godotenv"].values = parsePyStyle(noBomLf);
+      }
+
+      // 8. bash-source
+      const rawLines = fullText.split("\n");
+      rawLines.forEach((rawLine, idx) => {
+        const hadCr = rawLine.endsWith("\r");
+        const clean = hadCr ? rawLine.slice(0, -1) : rawLine;
+        if (idx === 0 && hasBom && clean.startsWith("\uFEFF")) return;
+        const s = clean.replace(/^[ \t]+/, "");
+        if (!s || s.startsWith("#")) return;
+        let w = (s.startsWith("export ") || s.startsWith("export\t")) ? s.slice(6).replace(/^[ \t]+/, "") : s;
+        const mBash = w.match(/^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);
+        if (!mBash) return;
+        const key = mBash[1];
+        const rhs = mBash[2];
+        if (!rhs) { out["bash-source"].values[key] = hadCr ? "\r" : ""; return; }
+        if (rhs[0] === "'") {
+          const end = rhs.indexOf("'", 1);
+          if (end !== -1) out["bash-source"].values[key] = rhs.slice(1, end) + (hadCr ? "\r" : "");
+        } else if (rhs[0] === '"') {
+          let buf = "";
+          for (let j = 1; j < rhs.length; j++) {
+            if (rhs[j] === "\\" && j + 1 < rhs.length && ['"', "\\", "$", "`"].includes(rhs[j + 1])) {
+              buf += rhs[j + 1];
+              j++;
+              continue;
+            }
+            if (rhs[j] === '"') break;
+            buf += rhs[j];
+          }
+          out["bash-source"].values[key] = expandVars(buf, out["bash-source"].values) + (hadCr ? "\r" : "");
+        } else {
+          const cm = rhs.match(/\s+#/);
+          const cut = (cm ? rhs.slice(0, cm.index) : rhs).trim();
+          if (!/\s/.test(cut)) {
+            out["bash-source"].values[key] = expandVars(cut, out["bash-source"].values) + (hadCr ? "\r" : "");
+          }
+        }
+      });
+
+      const hazards = [];
+      if (hasBom) hazards.push("UTF-8 BOM (\\uFEFF): corrupts first key in Node --env-file & python-dotenv; rejected completely by godotenv & bash.");
+      if (hasCrlf) hazards.push("Windows CRLF (\\r\\n): appends invisible trailing \\r to values sourced in bash.");
+      if (CMD_RE.test(fullText)) hazards.push("RCE Hazard: Command substitution $(...) or backticks execute arbitrary shell commands in bash & dotenv-expand.");
+
+      const keysSeen = [];
+      for (const d of DIALECTS) {
+        for (const k of Object.keys(out[d].values)) {
+          if (!keysSeen.includes(k)) keysSeen.push(k);
+        }
+      }
+
+      const rows = keysSeen.map((key) => {
+        const byD = {};
+        const vals = [];
+        let missing = false;
+        for (const d of DIALECTS) {
+          const v = Object.prototype.hasOwnProperty.call(out[d].values, key) ? out[d].values[key] : null;
+          byD[d] = v;
+          if (v === null) missing = true;
+          else vals.push(v);
+        }
+        const distinct = new Set(vals);
+        const divergent = distinct.size > 1 || missing;
+
+        let recommended = byD["python-dotenv"] ?? byD["docker-compose"] ?? byD["node-dotenv"] ?? vals[0] ?? "";
+        const rawDocker = byD["docker-env-file"];
+        if (rawDocker && !/^['"\s]/.test(rawDocker) && !/\s+#/.test(rawDocker) && rawDocker.includes("$") && !rawDocker.includes("${") && !rawDocker.includes("$(")) {
+          recommended = rawDocker.replace(/\r$/, "");
+        }
+        return { key, byD, divergent, distinctCount: distinct.size + (missing ? 1 : 0), recommended: recommended.replace(/\r$/, "") };
+      });
+
+      return { out, hazards, rows };
+    }
+
+    function canonicalize(rows, dialect) {
+      const cleanEntries = [];
+      const seen = new Set();
+      for (const r of rows) {
+        const k = r.key.replace(/^\uFEFF/, "").replace(/^export\s+/, "").trim();
+        if (!k || seen.has(k)) continue;
+        seen.add(k);
+        cleanEntries.push([k, r.recommended]);
+      }
+      return cleanEntries.map(([k, v]) => {
+        if (dialect === "docker-env-file") return `${k}=${v.replace(/\n/g, "\\n")}`;
+        if (dialect === "shell-export") return `export ${k}='${v.replace(/'/g, "'\"'\"'")}'`;
+        if (/[\s#$'"`\\]/.test(v) || v === "") {
+          if (!v.includes("'")) return `${k}='${v}'`;
+          return `${k}="${v.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+        }
+        return `${k}=${v}`;
+      }).join("\n");
+    }
+
+    // --- WebCrypto Vault State ---
+    let cryptoState = {
+      projectId: "webapp-prod-8f2a1c",
+      environment: "production",
+      kid: "",
+      dekKey: null,
+      rawKeyB64: "",
+      canaryHmacKey: null,
+      canaryKeyB64: "",
+      canaryMap: {},
+      vault: null,
+      previousTextconv: ""
+    };
+
+    function bytesToB64u(bytes) {
+      let bin = "";
+      const arr = new Uint8Array(bytes);
+      for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function b64uToBytes(b64u) {
+      const pad = "=".repeat((4 - (b64u.length % 4)) % 4);
+      const b64 = (b64u + pad).replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function pad32(utf8Bytes) {
+      const totalPayload = 4 + utf8Bytes.length;
+      const rem = totalPayload % 32;
+      const padLen = rem === 0 ? 0 : (32 - rem);
+      const buf = new Uint8Array(totalPayload + padLen);
+      const view = new DataView(buf.buffer);
+      view.setUint32(0, utf8Bytes.length, false);
+      buf.set(utf8Bytes, 4);
+      return buf;
+    }
+
+    function unpad32(paddedBytes) {
+      const u8 = new Uint8Array(paddedBytes);
+      const view = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+      const len = view.getUint32(0, false);
+      return new TextDecoder().decode(u8.slice(4, 4 + len));
+    }
+
+    async function ensureCryptoInit() {
+      if (cryptoState.dekKey) return;
+      const raw = crypto.getRandomValues(new Uint8Array(32));
+      cryptoState.rawKeyB64 = bytesToB64u(raw);
+      const pubDigest = await crypto.subtle.digest("SHA-256", raw);
+      cryptoState.kid = "k_" + Array.from(new Uint8Array(pubDigest)).slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
+      cryptoState.dekKey = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+
+      const cRaw = crypto.getRandomValues(new Uint8Array(32));
+      cryptoState.canaryKeyB64 = bytesToB64u(cRaw);
+      cryptoState.canaryHmacKey = await crypto.subtle.importKey(
+        "raw",
+        cRaw,
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
+      cryptoState.vault = {
+        schema: "lockenv.vault",
+        version: 1,
+        project_id: cryptoState.projectId,
+        environment: cryptoState.environment,
+        recipients: [{ kid: cryptoState.kid, label: "owner-laptop", public_key: bytesToB64u(pubDigest).slice(0, 43) }],
+        variables: {}
+      };
+    }
+
+    async function hmacHex(str) {
+      const sig = await crypto.subtle.sign("HMAC", cryptoState.canaryHmacKey, new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function renderTextconv(vault) {
+      const lines = [
+        `# lockenv vault (v${vault.version}) | project=${vault.project_id} | env=${vault.environment}`,
+        `# recipients: ${vault.recipients.map(r => `${r.label}(${r.kid})`).join(", ")}`
+      ];
+      for (const k of Object.keys(vault.variables).sort()) {
+        const m = vault.variables[k];
+        lines.push(`${k} = <encrypted rev=${m.revision} id=${m.change_id} example="${m.example}">`);
+      }
+      return lines.join("\n");
+    }
+
+    async function encryptSingleVar(keyName, value) {
+      await ensureCryptoInit();
+      const prev = cryptoState.vault.variables[keyName];
+      const revision = prev ? prev.revision + 1 : 1;
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const aadStr = `lockenv:v1:${cryptoState.projectId}:${cryptoState.environment}:${keyName}:rev=${revision}`;
+      const aad = new TextEncoder().encode(aadStr);
+      const padded = pad32(new TextEncoder().encode(value));
+      const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aad }, cryptoState.dekKey, padded);
+
+      const isTrivial = NON_SECRET_TRIVIAL.has(value.toLowerCase()) || (/^\d+$/.test(value) && value.length <= 5);
+      const example = isTrivial ? value : `<SET_${keyName}>`;
+      const changeId = bytesToB64u(ct.slice(0, 8));
+
+      cryptoState.vault.variables[keyName] = {
+        revision,
+        change_id: changeId,
+        example,
+        aad_binding: `${keyName}:rev=${revision}`,
+        nonce: bytesToB64u(iv),
+        ciphertext: bytesToB64u(ct)
+      };
+
+      if (!isTrivial && value.trim().length >= 6) {
+        const digest = await hmacHex(value.trim());
+        cryptoState.canaryMap[digest] = keyName;
+      }
+    }
+
+    async function sealCurrentAuditToVault() {
+      await ensureCryptoInit();
+      cryptoState.vault.variables = {};
+      cryptoState.canaryMap = {};
+      const report = currentAuditReport();
+      const seen = new Set();
+      for (const r of report.rows) {
+        const k = r.key.replace(/^\uFEFF/, "").replace(/^export\s+/, "").trim();
+        if (!k || seen.has(k)) continue;
+        seen.add(k);
+        await encryptSingleVar(k, r.recommended);
+      }
+      cryptoState.previousTextconv = renderTextconv(cryptoState.vault);
+      await refreshVaultViews();
+      await runGuardCheck();
+    }
+
+    async function refreshVaultViews(diffBefore) {
+      await ensureCryptoInit();
+      document.getElementById("keystore-view").textContent = JSON.stringify({
+        path: `~/.config/lockenv/keys/${cryptoState.projectId}.key`,
+        mode: "0600",
+        kid: cryptoState.kid,
+        private_key: cryptoState.rawKeyB64.slice(0, 10) + "...(out-of-repo)"
+      }, null, 2);
+
+      document.getElementById("vault-json-view").textContent = JSON.stringify(cryptoState.vault, null, 2);
+
+      const nowTc = renderTextconv(cryptoState.vault);
+      if (diffBefore && diffBefore !== nowTc) {
+        const oldLines = diffBefore.split("\n");
+        const newLines = nowTc.split("\n");
+        const diffOut = ["diff --git a/.env.lock b/.env.lock", "--- a/.env.lock (textconv)", "+++ b/.env.lock (textconv)"];
+        const maxL = Math.max(oldLines.length, newLines.length);
+        for (let i = 0; i < maxL; i++) {
+          if (oldLines[i] === newLines[i]) diffOut.push(" " + (oldLines[i] ?? ""));
+          else {
+            if (oldLines[i] !== undefined) diffOut.push("-" + oldLines[i]);
+            if (newLines[i] !== undefined) diffOut.push("+" + newLines[i]);
+          }
+        }
+        document.getElementById("textconv-view").textContent = diffOut.join("\n");
+      } else {
+        document.getElementById("textconv-view").textContent = nowTc;
+      }
+
+      const exLines = ["# Auto-generated .env.example (safe to commit — zero secrets)"];
+      for (const [k, m] of Object.entries(cryptoState.vault.variables)) {
+        exLines.push(`${k}=${m.example}`);
+      }
+      document.getElementById("example-view").textContent = exLines.join("\n");
+
+      // Attempt live WebCrypto AEAD decryption with AAD verification!
+      const badge = document.getElementById("aead-status-badge");
+      const msg = document.getElementById("aead-message");
+      const memView = document.getElementById("memory-run-view");
+      try {
+        const decryptedLines = ["$ lockenv run -- node server.js", "# Child process memory (LOCKENV_PRIVATE_KEY stripped, 0 files on disk):"];
+        for (const [k, entry] of Object.entries(cryptoState.vault.variables)) {
+          const aadStr = `lockenv:v1:${cryptoState.projectId}:${cryptoState.environment}:${k}:rev=${entry.revision}`;
+          const ptBuf = await crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: b64uToBytes(entry.nonce), additionalData: new TextEncoder().encode(aadStr) },
+            cryptoState.dekKey,
+            b64uToBytes(entry.ciphertext)
+          );
+          const val = unpad32(ptBuf);
+          decryptedLines.push(`${k}=${JSON.stringify(val)}  (padded_ct=${b64uToBytes(entry.ciphertext).length}B)`);
+        }
+        badge.textContent = "AEAD VERIFIED";
+        badge.className = "text-xs font-mono px-2 py-0.5 rounded border border-[var(--success)] text-[var(--success)]";
+        msg.textContent = "All variables passed AES-256-GCM authentication with bound (project_id + env + key_name + revision) AAD.";
+        msg.className = "text-xs rounded-lg p-2.5 border border-[var(--border)] bg-[var(--background)] text-[var(--success)] font-mono";
+        memView.textContent = decryptedLines.join("\n");
+      } catch (err) {
+        badge.textContent = "TAMPER BLOCKED";
+        badge.className = "text-xs font-mono px-2 py-0.5 rounded border border-[var(--error)] text-[var(--error)]";
+        msg.textContent = "LockenvCryptoError: AEAD integrity failure! Swapped or modified ciphertext rejected by AES-256-GCM AAD key-binding — child process launch aborted.";
+        msg.className = "text-xs rounded-lg p-2.5 border border-[var(--error)] bg-[var(--background)] text-[var(--error)] font-mono";
+        memView.textContent = "[ABORTED] Refusing to spawn child process: .env.lock failed AEAD integrity verification.";
+      }
+
+      document.getElementById("canary-store-view").textContent = JSON.stringify({
+        location: ".git/lockenv/canaries.json (untracked, chmod 0600)",
+        hmac_key: cryptoState.canaryKeyB64.slice(0, 12) + "...",
+        sealed_canaries: Object.fromEntries(
+          Object.entries(cryptoState.canaryMap).map(([h, name]) => [h.slice(0, 18) + "...", name])
+        )
+      }, null, 2);
+    }
+
+    // --- Tab 1 Rendering ---
+    function currentAuditReport() {
+      const raw = document.getElementById("dotenv-input").value;
+      const hasBom = document.getElementById("toggle-bom").checked;
+      const hasCrlf = document.getElementById("toggle-crlf").checked;
+      return parseAllDialects(raw, hasBom, hasCrlf);
+    }
+
+    function renderAudit() {
+      const report = currentAuditReport();
+      const dialect = document.getElementById("canonical-dialect").value;
+      document.getElementById("canonical-output").textContent = canonicalize(report.rows, dialect);
+
+      const divCount = report.rows.filter(r => r.divergent).length;
+      const badgesEl = document.getElementById("global-badges");
+      badgesEl.innerHTML = "";
+      const b1 = document.createElement("span");
+      b1.className = `px-2.5 py-1 rounded-lg border ${divCount > 0 || report.hazards.length > 0 ? "border-[var(--warning)] text-[var(--warning)]" : "border-[var(--success)] text-[var(--success)]"}`;
+      b1.textContent = `${divCount} divergent key(s) · ${report.hazards.length} file hazard(s)`;
+      badgesEl.appendChild(b1);
+
+      const hzContainer = document.getElementById("file-hazards");
+      hzContainer.innerHTML = "";
+      for (const h of report.hazards) {
+        const d = document.createElement("div");
+        d.className = "text-xs rounded-lg px-3 py-2 border border-[var(--error)] text-[var(--error)] font-mono";
+        d.textContent = "! " + h;
+        hzContainer.appendChild(d);
+      }
+
+      const head = document.getElementById("matrix-head");
+      head.innerHTML = `<th class="py-2 pr-3">Variable</th><th class="py-2 pr-3">Status</th>` +
+        DIALECTS.map(d => `<th class="py-2 px-2">${d}</th>`).join("");
+
+      const body = document.getElementById("matrix-body");
+      body.innerHTML = "";
+      for (const row of report.rows) {
+        const tr = document.createElement("tr");
+        const statusClass = row.divergent ? "text-[var(--warning)] font-semibold" : "text-[var(--success)]";
+        const statusText = row.divergent ? `DIVERGENT (${row.distinctCount})` : "AGREE";
+        let cells = `<td class="py-2.5 pr-3 font-semibold text-[var(--foreground)] whitespace-nowrap">${escapeHtml(JSON.stringify(row.key))}</td>` +
+                    `<td class="py-2.5 pr-3 whitespace-nowrap ${statusClass}">${statusText}</td>`;
+        for (const d of DIALECTS) {
+          const val = row.byD[d];
+          const differs = val === null || val !== row.recommended;
+          const cellStyle = val === null
+            ? "text-[var(--error)]"
+            : (differs && row.divergent ? "text-[var(--warning)] font-semibold" : "text-[var(--muted-foreground)]");
+          const shown = val === null ? "<MISSING>" : JSON.stringify(val);
+          cells += `<td class="py-2.5 px-2 whitespace-nowrap ${cellStyle}">${escapeHtml(shown)}</td>`;
+        }
+        tr.innerHTML = cells;
+        body.appendChild(tr);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // --- Tab 3: Git Guard Check ---
+    function shannonEntropy(s) {
+      if (!s) return 0;
+      const freq = {};
+      for (const ch of s) freq[ch] = (freq[ch] || 0) + 1;
+      let ent = 0;
+      for (const c of Object.values(freq)) {
+        const p = c / s.length;
+        ent -= p * Math.log2(p);
+      }
+      return ent;
+    }
+
+    function redact(s) {
+      if (s.length <= 5) return "***";
+      return `${s.slice(0, 2)}***${s.slice(-2)} (len=${s.length})`;
+    }
+
+    async function runGuardCheck() {
+      await ensureCryptoInit();
+      const relPath = document.getElementById("staged-path").value.trim() || "unnamed";
+      const content = document.getElementById("staged-content").value;
+      const base = relPath.split("/").pop();
+      const allowedEnv = new Set([".env.lock", ".env.example", ".env.sample", ".env.template", ".env.schema"]);
+      const violations = [];
+
+      if ((base === ".env" || base.startsWith(".env.")) && !allowedEnv.has(base) && !base.endsWith(".lock")) {
+        violations.push({
+          line: 1,
+          rule: "forbidden-env-file",
+          detail: `Plaintext env file "${base}" is blocked from Git history (commit .env.lock instead).`,
+          preview: base
+        });
+      } else if (base === ".env.keys" || base.endsWith(".lockenv.key")) {
+        violations.push({
+          line: 1,
+          rule: "forbidden-key-file",
+          detail: `Private decryption key "${base}" must never be committed to Git.`,
+          preview: base
+        });
+      } else if (base !== ".env.lock" && !base.endsWith(".env.lock")) {
+        const lines = content.split("\n");
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (!line.trim()) continue;
+
+          // 1. Check blinded HMAC canaries
+          const tokens = new Set();
+          const litRe = /'([^'\r\n]{6,200})'|"([^"\r\n]{6,200})"|`([^`\r\n]{6,200})`|(?:=|:)\s*([^\s'"#,;]{6,200})/g;
+          let lm;
+          while ((lm = litRe.exec(line)) !== null) {
+            for (let g = 1; g <= 4; g++) if (lm[g]) tokens.add(lm[g].trim());
+          }
+          for (const rawTok of line.split(/[\s,;()[\]{}]+/)) {
+            const clean = rawTok.replace(/^['"`]+|['"`]+$/g, "");
+            if (clean.length >= 6) tokens.add(clean);
+          }
+
+          let canaryHit = false;
+          for (const cand of tokens) {
+            const h = await hmacHex(cand);
+            if (cryptoState.canaryMap[h]) {
+              violations.push({
+                line: i + 1,
+                rule: "sealed-secret-canary",
+                detail: `Exact HMAC canary match with sealed vault variable "${cryptoState.canaryMap[h]}"!`,
+                preview: redact(cand)
+              });
+              canaryHit = true;
+              break;
+            }
+          }
+          if (canaryHit) continue;
+
+          // 2. Known token signatures
+          const patterns = [
+            ["Stripe / LLM Secret Key", /\b(?:sk_live_[A-Za-z0-9]{16,}|sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,})\b/],
+            ["GitHub PAT", /\b(?:ghp_[A-Za-z0-9]{24,}|github_pat_[A-Za-z0-9_]{24,})\b/],
+            ["AWS Access Key", /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/],
+            ["PEM Private Key", /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/],
+            ["Inline DB URI Password", /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^/\s:@]+:([^@\s"'<>{}$]{4,})@/]
+          ];
+          let sigHit = false;
+          for (const [label, re] of patterns) {
+            const pm = line.match(re);
+            if (pm) {
+              const tok = pm[1] || pm[0];
+              violations.push({
+                line: i + 1,
+                rule: "known-secret-pattern",
+                detail: `Detected ${label}`,
+                preview: redact(tok)
+              });
+              sigHit = true;
+              break;
+            }
+          }
+          if (sigHit) continue;
+
+          // 3. High-entropy assignment
+          const am = line.match(/\b([A-Za-z0-9_]*(?:SECRET|PASSWORD|API_KEY|PRIVATE_KEY|TOKEN)[A-Za-z0-9_]*)\s*[:=]\s*['"]?([^\s'"#,;]{16,})['"]?/i);
+          if (am && !/^<[^>]+>$|^changeme|^your_/i.test(am[2]) && shannonEntropy(am[2]) >= 3.55) {
+            violations.push({
+              line: i + 1,
+              rule: "high-entropy-secret",
+              detail: `High-entropy secret assigned to "${am[1]}"`,
+              preview: redact(am[2])
+            });
+          }
+        }
+      }
+
+      const box = document.getElementById("guard-verdict-box");
+      if (violations.length === 0) {
+        box.className = "rounded-xl border border-[var(--success)] bg-[var(--background)] p-4 space-y-2";
+        box.innerHTML = `
+          <div class="text-xs font-mono font-bold text-[var(--success)]">✓ PRE-COMMIT PASSED — Safe to Commit</div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Staged blob <code class="font-mono">${escapeHtml(relPath)}</code> contains zero forbidden <code class="font-mono">.env</code> files, zero high-entropy/API tokens, and zero HMAC matches against sealed vault secrets.
+          </p>`;
+      } else {
+        box.className = "rounded-xl border border-[var(--error)] bg-[var(--background)] p-4 space-y-2";
+        const items = violations.map(v =>
+          `<li class="font-mono text-xs text-[var(--error)]">✗ ${escapeHtml(relPath)}:${v.line} [${v.rule}] ${escapeHtml(v.detail)} &rarr; ${escapeHtml(v.preview)}</li>`
+        ).join("");
+        box.innerHTML = `
+          <div class="text-xs font-mono font-bold text-[var(--error)]">✗ COMMIT BLOCKED BY LOCKENV GUARD (${violations.length} violation)</div>
+          <ul class="space-y-1.5 pt-1">${items}</ul>
+          <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
+            Remediation: <code class="font-mono">git reset HEAD ${escapeHtml(relPath)}</code> &middot; <code class="font-mono">lockenv seal .env --shred</code>
+          </div>`;
+      }
+    }
+
+    // --- Event Wiring ---
+    function switchTab(target) {
+      for (const name of ["audit", "vault", "guard"]) {
+        document.getElementById(`panel-${name}`).classList.toggle("hidden", name !== target);
+      }
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === target;
+        btn.className = active
+          ? "tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]";
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        document.getElementById("dotenv-input").value = PRESETS[btn.dataset.preset];
+        if (btn.dataset.preset === "all") {
+          document.getElementById("toggle-bom").checked = false;
+          document.getElementById("toggle-crlf").checked = true;
+        } else {
+          document.getElementById("toggle-bom").checked = false;
+          document.getElementById("toggle-crlf").checked = false;
+        }
+        renderAudit();
+        await sealCurrentAuditToVault();
+      });
+    });
+
+    ["dotenv-input", "toggle-bom", "toggle-crlf", "canonical-dialect"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderAudit);
+      document.getElementById(id).addEventListener("change", renderAudit);
+    });
+
+    document.getElementById("btn-seal-to-vault").addEventListener("click", async () => {
+      await sealCurrentAuditToVault();
+      switchTab("vault");
+    });
+
+    document.getElementById("btn-rotate-key").addEventListener("click", async () => {
+      const k = document.getElementById("set-key").value.trim();
+      const v = document.getElementById("set-val").value;
+      if (!k) return;
+      const before = renderTextconv(cryptoState.vault);
+      await encryptSingleVar(k, v);
+      await refreshVaultViews(before);
+      await runGuardCheck();
+    });
+
+    document.getElementById("btn-tamper-swap").addEventListener("click", async () => {
+      const keys = Object.keys(cryptoState.vault.variables);
+      if (keys.length < 2) return;
+      const a = keys[0], b = keys[1];
+      const tmpCt = cryptoState.vault.variables[a].ciphertext;
+      const tmpNonce = cryptoState.vault.variables[a].nonce;
+      cryptoState.vault.variables[a].ciphertext = cryptoState.vault.variables[b].ciphertext;
+      cryptoState.vault.variables[a].nonce = cryptoState.vault.variables[b].nonce;
+      cryptoState.vault.variables[b].ciphertext = tmpCt;
+      cryptoState.vault.variables[b].nonce = tmpNonce;
+      await refreshVaultViews();
+    });
+
+    document.getElementById("btn-reset-vault").addEventListener("click", async () => {
+      await sealCurrentAuditToVault();
+    });
+
+    const STAGE_SCENARIOS = {
+      safe: {
+        path: ".env.example",
+        content: "# Auto-generated by lockenv\nPORT=8080\nDB_PASSWORD=<SET_DB_PASSWORD>\nWEBHOOK_URL=https://example.invalid\n"
+      },
+      envfile: {
+        path: ".env.staging",
+        content: "PORT=8080\nDB_PASSWORD=staging_pass\n"
+      },
+      canary: {
+        path: "src/db.ts",
+        content: "import { Pool } from 'pg';\n\n// Developer temporarily hardcoded the project DB password while debugging:\nexport const pool = new Pool({\n  host: 'db.internal',\n  password: 'Xk9#vR2$mq'\n});\n"
+      },
+      exampleleak: {
+        path: ".env.example",
+        content: "PORT=8080\nSTRIPE_SECRET_KEY=sk_live_51N9xKq2Lp8mVzR4tY7wB3nJ6cF0dG1h\n"
+      }
+    };
+
+    document.querySelectorAll(".stage-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const sc = STAGE_SCENARIOS[btn.dataset.stage];
+        document.getElementById("staged-path").value = sc.path;
+        document.getElementById("staged-content").value = sc.content;
+        await runGuardCheck();
+      });
+    });
+
+    ["staged-path", "staged-content"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => { runGuardCheck(); });
+    });
+
+    // Boot defaults
+    (async () => {
+      document.getElementById("dotenv-input").value = PRESETS.all;
+      document.getElementById("toggle-crlf").checked = true;
+      document.getElementById("staged-path").value = STAGE_SCENARIOS.canary.path;
+      document.getElementById("staged-content").value = STAGE_SCENARIOS.canary.content;
+      renderAudit();
+      await sealCurrentAuditToVault();
+    })();
+  </script>
+</body>
+</html>
