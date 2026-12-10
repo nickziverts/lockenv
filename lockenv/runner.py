@@ -95,7 +95,7 @@ def edit_vault_in_ram(
     current_vars = decrypt_vault(vault, priv_raw=priv_raw)
     rendered, _ = canonicalize_dotenv(current_vars, dialect="universal")
     header = (
-        "# lockenv ephemeral RAM buffer (/dev/shm) — zero-wiped immediately on editor close.\n"
+        "# lockenv ephemeral RAM buffer (/dev/shm), zero-wiped immediately on editor close.\n"
         "# Edit, add, or delete KEY=VALUE lines below.\n\n"
     )
 

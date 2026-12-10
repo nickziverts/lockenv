@@ -689,7 +689,7 @@ def canonicalize_dotenv(
                     out_lines.append(f'{key}="{val}"')
                 else:
                     warnings.append(
-                        f"Key {key!r} mixes single quotes with `$`/`\"`/`\\`—no single `.env` quoting survives all 11 parsers; use `lockenv run`."
+                        f"Key {key!r} mixes single quotes with `$`/`\"`/`\\`: no single `.env` quoting survives all 11 parsers; use `lockenv run`."
                     )
                     esc = val.replace("\\", "\\\\").replace('"', '\\"')
                     out_lines.append(f'{key}="{esc}"')

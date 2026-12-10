@@ -275,7 +275,7 @@ def cmd_edit(args: argparse.Namespace) -> int:
     decrypted = decrypt_vault(vault)
     sync_local_git_canaries(vault_path.resolve().parent, decrypted)
     print(
-        f"[lockenv] RAM edit complete — added: {len(added)}, updated: {len(updated)}, removed: {len(removed)}."
+        f"[lockenv] RAM edit complete: added {len(added)}, updated {len(updated)}, removed {len(removed)}."
     )
     return 0
 
@@ -373,7 +373,7 @@ def cmd_guard(args: argparse.Namespace) -> int:
         violations = scan_staged_git_index(repo_root)
         if not violations:
             return 0
-        print("\n[lockenv guard] COMMIT BLOCKED — Plaintext secret or forbidden .env file staged!", file=sys.stderr)
+        print("\n[lockenv guard] COMMIT BLOCKED: Plaintext secret or forbidden .env file staged!", file=sys.stderr)
         for v in violations:
             print(
                 f"  ✗ {v.path}:{v.line} [{v.rule}] {v.detail} -> {v.redacted_preview}",

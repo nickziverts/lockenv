@@ -138,7 +138,7 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-            Eliminate plaintext <code class="font-mono">.env</code> files on disk, catch silent cross-runtime parser disagreements before sealing, and block accidental secret commits—even short custom passwords—via untracked HMAC canaries.
+            Eliminate plaintext <code class="font-mono">.env</code> files on disk, catch silent cross-runtime parser disagreements before sealing, and block accidental secret commits (even short custom passwords) via untracked HMAC canaries.
           </p>
         </div>
         <div id="global-badges" class="flex flex-wrap items-center gap-2 text-xs font-mono"></div>
@@ -766,7 +766,7 @@
         document.getElementById("textconv-view").textContent = nowTc;
       }
 
-      const exLines = ["# Auto-generated .env.example (safe to commit — zero secrets)"];
+      const exLines = ["# Auto-generated .env.example (safe to commit, zero secrets)"];
       for (const [k, m] of Object.entries(cryptoState.vault.variables)) {
         exLines.push(`${k}=${m.example}`);
       }
@@ -796,7 +796,7 @@
       } catch (err) {
         badge.textContent = "TAMPER BLOCKED";
         badge.className = "text-xs font-mono px-2 py-0.5 rounded border border-[var(--error)] text-[var(--error)]";
-        msg.textContent = "LockenvCryptoError: AEAD integrity failure! Swapped or modified ciphertext rejected by AES-256-GCM AAD key-binding — child process launch aborted.";
+        msg.textContent = "LockenvCryptoError: AEAD integrity failure! Swapped or modified ciphertext rejected by AES-256-GCM AAD key-binding; child process launch aborted.";
         msg.className = "text-xs rounded-lg p-2.5 border border-[var(--error)] bg-[var(--background)] text-[var(--error)] font-mono";
         memView.textContent = "[ABORTED] Refusing to spawn child process: .env.lock failed AEAD integrity verification.";
       }
@@ -986,7 +986,7 @@
       if (violations.length === 0) {
         box.className = "rounded-xl border border-[var(--success)] bg-[var(--background)] p-4 space-y-2";
         box.innerHTML = `
-          <div class="text-xs font-mono font-bold text-[var(--success)]">✓ PRE-COMMIT PASSED — Safe to Commit</div>
+          <div class="text-xs font-mono font-bold text-[var(--success)]">✓ PRE-COMMIT PASSED: Safe to Commit</div>
           <p class="text-xs text-[var(--muted-foreground)]">
             Staged blob <code class="font-mono">${escapeHtml(relPath)}</code> contains zero forbidden <code class="font-mono">.env</code> files, zero high-entropy/API tokens, and zero HMAC matches against sealed vault secrets.
           </p>`;

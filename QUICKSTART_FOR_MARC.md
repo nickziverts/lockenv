@@ -2,29 +2,29 @@
 
 ## Happy Birthday, Marc!
 
-Happy Birthday! Instead of something off the shelf, this package was built from scratch specifically for you—tailored for a security-focused mind that knows plaintext keys have no business sitting on disk, yet appreciates tools that get out of the way and make daily engineering genuinely easier.
+Happy Birthday! Instead of something off the shelf, this package was built from scratch specifically for you, tailored for a security-focused mind that knows plaintext keys have no business sitting on disk, yet appreciates tools that get out of the way and make daily engineering genuinely easier.
 
-May `lockenv` take the ceremony out of keeping credentials locked down, keep `.env` parser traps and accidental Git commits permanently out of your hair, and—with any luck—earn a permanent spot in your Docker stack, and maybe even inside **Petra**.
+Alongside zero-disk encrypted secrets and a Git commit firewall, it includes a multi-runtime `.env` parser that spots silent quoting discrepancies and formats clean `.env` configurations for different runtimes (`Node`, `Python`, `Go`, `Bash`, `Docker Compose`, and `docker run --env-file`). With any luck, `lockenv` will earn a permanent spot in your Docker stack, and maybe even inside **Petra**.
 
 Have an awesome birthday and year ahead!
 
-*— Nick & agy*
+*From Nick & agy*
 
 ---
 
 ## What’s Inside Your Package
 
-- **`lockenv/`** — Zero-plaintext encrypted environment CLI (`X25519` + `HKDF-SHA256` + `AES-256-GCM` with 32-byte length padding & key-bound AEAD `AAD`), 8-runtime `.env` disagreement analyzer, and 4-layer Git `pre-commit` canary firewall.
-- **`workbench/lockenv_workbench.html`** — Standalone, 100% offline visual workbench (double-click to open in any browser—no server or internet required).
-- **`install.sh`** — Turnkey macOS & Linux installer (`uv`, `pipx`, or isolated virtualenv—no system-Python PEP 668 conflicts).
-- **`tests/test_lockenv.py`** — End-to-end cryptographic, parser, and real Git `pre-commit` test suite.
+- **`lockenv/`**: Zero-plaintext encrypted environment CLI (`X25519` + `HKDF-SHA256` + `AES-256-GCM` with 32-byte length padding and key-bound AEAD `AAD`), 8-runtime `.env` parser and dialect formatter, and 4-layer Git `pre-commit` canary firewall.
+- **`workbench/lockenv_workbench.html`**: Standalone, 100% offline visual workbench (double-click to open in any browser; no server or internet required).
+- **`install.sh`**: Turnkey macOS and Linux installer (`uv`, `pipx`, or isolated virtualenv with no system-Python PEP 668 conflicts).
+- **`tests/test_lockenv.py`**: End-to-end cryptographic, parser, and real Git `pre-commit` test suite.
 
 ---
 
 ## 1. Explore Visually First (Zero Install)
 
 Double-click **`workbench/lockenv_workbench.html`** to open it in your browser:
-1. **8-Runtime `.env` Disagreement Matrix:** Paste any `.env` file to see where `Node`, `Python`, `Docker Compose`, `docker run --env-file`, `Go`, and `Bash` silently disagree (e.g. `DB_PASSWORD=Xk9#vR2$mq` splitting three ways) or trigger `$(...)` shell execution.
+1. **8-Runtime `.env` Disagreement Matrix & Formatter:** Paste any `.env` file to see where `Node`, `Python`, `Docker Compose`, `docker run --env-file`, `Go`, and `Bash` silently disagree (for example, `DB_PASSWORD=Xk9#vR2$mq` splitting three ways) or trigger `$(...)` shell execution, and generate clean `.env` output tailored for each runtime.
 2. **Zero-Plaintext Vault & AEAD Tamper Lab:** Watch per-key `AES-256-GCM` `AAD` binding block ciphertext key-swap attacks live, and preview readable zero-secret `git diff` output.
 3. **Git Pre-Commit Canary Firewall:** Simulate staging a custom password inside application source code and watch local untracked `HMAC-SHA256` canaries block the commit without leaking any hash oracle to Git.
 
@@ -48,8 +48,18 @@ python3 -m unittest discover -s tests -v
 
 ## 3. Daily Workflow ( & Docker / Petra Stack Integration )
 
+### Audit & Format `.env` Files for Different Runtimes
+Check an existing `.env` across all 8 runtime parsers and emit clean, properly quoted `.env` syntax for your target runtime:
+
+```bash
+lockenv audit .env --verify-live
+lockenv canonicalize .env --dialect universal        # Portable across Node, Python, Compose, Go & Bash
+lockenv canonicalize .env --dialect docker-env-file  # Literal unquoted format for docker run --env-file
+lockenv canonicalize .env --dialect shell-export     # POSIX-escaped shell exports
+```
+
 ### Seal & Shred an Existing `.env` in One Command
-Audits cross-parser disagreements, generates your out-of-repo `X25519` keypair in `~/.config/lockenv/keys/` (`0600`), writes encrypted `.env.lock` + sanitized `.env.example`, installs the Git `pre-commit` firewall & readable `git diff` driver, and zero-wipes `.env` off disk:
+Audits cross-parser disagreements, generates your out-of-repo `X25519` keypair in `~/.config/lockenv/keys/` (`0600`), writes encrypted `.env.lock` + sanitized `.env.example`, installs the Git `pre-commit` firewall and readable `git diff` driver, and zero-wipes `.env` off disk:
 
 ```bash
 lockenv seal .env --shred
